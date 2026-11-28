@@ -70,13 +70,18 @@ textarea{min-height:70px;resize:vertical}
 .saved{font-size:13px;color:var(--grey);margin-top:16px}
 .num{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.num b{font-family:"PT Serif",serif;font-size:28px;color:var(--red);width:64px;flex:none}
 footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--grey)}
+.mpanel{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-8px 0 16px}
+.mpanel button{border:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:14px;min-height:36px}
+.mpanel button[aria-pressed=true],#mus[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#FFF8EE}
+.mpanel input[type=range]{width:120px;padding:0;border:0;background:none;accent-color:var(--red)}
 @media (prefers-reduced-motion:reduce){.dot{transition:none}}
 @media(max-width:420px){.cols{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1px solid var(--ink);padding-left:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="bar"><b>9<span>1</span>1</b><button class="back" id="home" hidden>← Басты бет</button><span class="muted" id="crumb" style="font-size:14px">Мұғалімнің ресурсы</span></div>
+<div class="bar"><b>9<span>1</span>1</b><button class="back" id="home" hidden>← Басты бет</button><span style="display:flex;gap:8px;align-items:center"><span class="muted" id="crumb" style="font-size:14px">Мұғалімнің ресурсы</span><button class="back" id="mus" aria-pressed="false">♪ Әуен</button></span></div>
+<div class="mpanel" id="mpanel" hidden><button data-snd="wave" aria-pressed="true">Толқын</button><button data-snd="rain" aria-pressed="false">Жаңбыр</button><button data-snd="tune" aria-pressed="false">Баяу әуен</button><label class="muted" style="font-size:14px;display:flex;gap:6px;align-items:center">Дыбыс <input type="range" id="vol" min="0" max="100" value="60"></label></div>
 
 <section class="sec on" id="v-home">
 <div class="hero">
@@ -107,6 +112,7 @@ footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 
 <section class="sec" id="v-breath">
 <h2>Сабақ арасындағы 3 минут</h2>
+<p class="muted" style="font-size:15px;margin:8px 0 0">♪ Жоғарыдағы «Әуен» батырмасын басып, тыныш дыбыс қосуға болады.</p>
 <div class="tabs" role="tablist" id="btabs"></div>
 <div id="bpanel"></div>
 </section>
@@ -269,6 +275,52 @@ const SIGNS = ['«Өмір сүргім келмейді», «Мен жоқ бо
 $('#signs').innerHTML = SIGNS.map(s => '<div class="step"><b>!</b><span>' + esc(s) + '</span></div>').join('');
 const NUMS = [['111','Отбасы, әйелдер мен балалар құқығы · тәулік бойы, құпия'],['150','Балалар мен жастарға арналған сенім телефоны'],['112','Бірыңғай құтқару қызметі'],['103','Жедел медициналық көмек']];
 $('#nums').innerHTML = NUMS.map(([a, b]) => '<div class="num"><b>' + a + '</b><span>' + b + '</span></div>').join('');
+
+// Music: calm sound made by the page itself
+let AC = null, master = null, nodes = [], tuneT = null, snd = 'wave', playing = false;
+function vol() { return (+$('#vol').value / 100) * 0.9; }
+function noise(white) {
+  const b = AC.createBuffer(1, AC.sampleRate * 4, AC.sampleRate), d = b.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (white) d[i] = w * 0.5; else { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } }
+  return b;
+}
+function clearSound() { clearInterval(tuneT); tuneT = null; nodes.forEach(x => { try { x.stop && x.stop(); } catch (e) {} try { x.disconnect(); } catch (e) {} }); nodes = []; }
+function build(kind) {
+  clearSound();
+  const c = AC;
+  if (kind === 'wave' || kind === 'rain') {
+    const src = c.createBufferSource(); src.buffer = noise(kind === 'rain'); src.loop = true;
+    const f = c.createBiquadFilter(); f.type = kind === 'wave' ? 'lowpass' : 'bandpass'; f.frequency.value = kind === 'wave' ? 500 : 2500; f.Q.value = kind === 'wave' ? 0.7 : 0.4;
+    const g = c.createGain(); g.gain.value = kind === 'wave' ? 0.5 : 0.35;
+    src.connect(f); f.connect(g); g.connect(master); src.start(); nodes.push(src, f, g);
+    if (kind === 'wave') { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 0.09; lg.gain.value = 0.4; l.connect(lg); lg.connect(g.gain); l.start(); nodes.push(l, lg); }
+  } else {
+    [110, 164.81].forEach(fr => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = fr; g.gain.value = 0.05; o.connect(g); g.connect(master); o.start(); nodes.push(o, g); });
+    const P = [220, 246.94, 277.18, 329.63, 369.99, 440, 493.88, 554.37];
+    const play = () => {
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.value = P[Math.floor(Math.random() * P.length)];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.4); g.gain.exponentialRampToValueAtTime(0.0008, t + 3.5);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.6);
+    };
+    play(); tuneT = setInterval(play, 1800);
+  }
+}
+function setMusic(on) {
+  try {
+    if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); }
+    AC.resume();
+    playing = on;
+    $('#mus').setAttribute('aria-pressed', on);
+    $('#mpanel').hidden = !on;
+    if (on) { build(snd); master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(vol(), AC.currentTime, 0.6); }
+    else { master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(0, AC.currentTime, 0.3); setTimeout(() => { if (!playing) clearSound(); }, 1500); }
+  } catch (e) { $('#mus').textContent = '♪ Дыбыс жоқ'; }
+}
+$('#mus').addEventListener('click', () => setMusic(!playing));
+$('#mpanel').addEventListener('click', e => { const b = e.target.closest('[data-snd]'); if (!b) return; snd = b.dataset.snd; document.querySelectorAll('[data-snd]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (playing) build(snd); });
+$('#vol').addEventListener('input', () => { if (AC && playing) master.gain.setTargetAtTime(vol(), AC.currentTime, 0.1); });
 
 renderBat(); renderTabs(); renderList('plus'); renderList('minus');
 show(location.hash.slice(1));
