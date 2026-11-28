@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911 · Мұғалімнің ресурсы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* VOICE: calm, warm, direct – a colleague's pocket notebook
+   IDEA: the printed 911 booklet, opened on a phone
+   PICTURE: the big 9-1-1 mark and each tool working at full size (breathing square, battery)
+   COLOUR and TYPE: paper, ink, one vermilion; PT Serif titles, PT Sans text
+   LAYOUT: one column up to 640px, sticky back bar, big tap targets */
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#191816);--ink:light-dark(#1C1B19,#F1ECE2);--grey:light-dark(#625D54,#B5AEA2);--red:light-dark(#C63F22,#F0714F);--pale:light-dark(#EFE8DA,#2A2824);--line:light-dark(#CFC6B5,#45413A);--card:light-dark(#FFFFFF,#22211E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,7vw,38px)}h3{font-size:20px}
+.serif{font-family:"PT Serif",Georgia,serif}.i{font-style:italic}.muted{color:var(--grey)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;margin-bottom:20px}
+.bar b{font-family:"PT Serif",serif;font-size:22px}.bar b span{color:var(--red)}
+button,.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{border:1.5px solid var(--ink);padding:6px 14px;font-weight:700;font-size:15px}
+.hero{padding:28px 0 8px}
+.mark{font-family:"PT Serif",serif;font-weight:700;font-size:clamp(120px,36vw,190px);line-height:.82;letter-spacing:-.04em}
+.mark span{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1.5px solid var(--ink);padding:14px;min-height:120px}
+.tile.red{background:var(--red);border-color:var(--red);color:#FFF8EE;grid-column:1/-1;min-height:96px}
+.tile strong{font-family:"PT Serif",serif;font-size:20px;line-height:1.15}.tile small{font-size:14px;opacity:.85;line-height:1.35}
+.sec{display:none}.sec.on{display:block}
+.lab{font-size:13px;font-weight:700;letter-spacing:.04em;margin:22px 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);font-size:17px}
+.row .n{font-family:"PT Serif",serif;font-weight:700;color:var(--red);width:30px;flex:none}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:16px}
+.cmp>div{padding:12px 12px 12px 0}.cmp>div+div{border-left:1px solid var(--ink);padding-left:12px}
+.cmp s{color:var(--grey)}
+.q{font-family:"PT Serif",serif;font-style:italic;font-size:18px;margin:6px 0}
+.step{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.step b{color:var(--red);font-family:"PT Serif",serif}
+.band{background:var(--red);color:#FFF8EE;padding:16px 18px;margin-top:20px;font-family:"PT Serif",serif;font-style:italic;font-size:18px}
+.bat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.bat button{border:2px solid var(--ink);padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
+.bat button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cell{width:100%;height:56px;border:2px solid currentColor;padding:3px;display:flex;flex-direction:column;justify-content:flex-end}
+.cell i{display:block;background:var(--red)}
+.advice{background:var(--pale);padding:16px;margin-top:14px;min-height:80px}
+.sq{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:22px auto 8px;border:3px solid var(--ink)}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);left:-14px;top:calc(100% - 12px);transition:left 4s linear,top 4s linear}
+.sq .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sq .big b{font-family:"PT Serif",serif;font-size:28px}.sq .big span{font-size:44px;font-family:"PT Serif",serif;color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tabs button{border:1.5px solid var(--ink);padding:6px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.go{background:var(--red);color:#FFF8EE;padding:10px 22px;font-weight:700;display:block;margin:10px auto}
+input,textarea{font:16px "PT Sans",Arial,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);padding:10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.li button{min-height:36px;color:var(--grey);font-size:15px}
+.add{display:flex;gap:6px;margin-top:6px}.add button{border:1.5px solid var(--ink);padding:0 12px;font-weight:700;flex:none}
+.day{border-top:2px solid var(--ink);padding:12px 0}
+.chips{display:flex;gap:6px;margin:8px 0}.chips button{border:1.5px solid var(--ink);min-width:52px;min-height:40px;font-weight:700;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#FFF8EE}
+.weekbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:120px;margin-top:12px;border-bottom:2px solid var(--ink)}
+.weekbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px}
+.weekbars i{display:block;width:70%;background:var(--red)}
+.saved{font-size:13px;color:var(--grey);margin-top:16px}
+.num{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.num b{font-family:"PT Serif",serif;font-size:28px;color:var(--red);width:64px;flex:none}
+footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}}
+@media(max-width:420px){.cols{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1px solid var(--ink);padding-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"><b>9<span>1</span>1</b><button class="back" id="home" hidden>← Басты бет</button><span class="muted" id="crumb" style="font-size:14px">Мұғалімнің ресурсы</span></div>
+
+<section class="sec on" id="v-home">
+<div class="hero">
+<div class="mark" aria-label="911">9<span>1</span>1</div>
+<p class="serif i" style="font-size:22px;margin:14px 0 4px">Қиын сәтте бір минуттық көмек: қолыңызда 24/7</p>
+<p class="muted" style="margin:0">9 қиын жағдай · 1 минутта көмек · 1 мұғалім, бірақ жалғыз емес</p>
+</div>
+<div class="tiles">
+<button class="tile red" data-go="sos"><strong>Маған қазір қиын</strong><small>9 жағдай: дайын сөздер мен үш қадам</small></button>
+<button class="tile" data-go="battery"><strong>Батареям қанша?</strong><small>Бір минуттық өзін-өзі тексеру</small></button>
+<button class="tile" data-go="breath"><strong>3 минут</strong><small>Тыныс алу, иықты босату, 5-4-3-2-1</small></button>
+<button class="tile" data-go="resource"><strong>Ресурс картам</strong><small>Не қуат береді, не қуат алады</small></button>
+<button class="tile" data-go="week"><strong>Апталық күнделік</strong><small>Күн соңында бір минут</small></button>
+<button class="tile" data-go="notes"><strong>Менің түйінім</strong><small>Әр тараудан өз ойым</small></button>
+<button class="tile" data-go="help"><strong>Оқушыға көмек керек</strong><small>Қауіп белгілері мен нөмірлер</small></button>
+</div>
+</section>
+
+<section class="sec" id="v-sos"><h2>Маған қазір қиын</h2><p class="muted">Жағдайды таңдаңыз.</p><div id="soslist"></div></section>
+<section class="sec" id="v-sit"><div id="sit"></div></section>
+
+<section class="sec" id="v-battery">
+<h2>Батареям қанша пайыз?</h2>
+<p class="serif i muted" style="font-size:18px">Өзіңізге адал жауап беріңіз. Белгі осы аптаның күнделігіне де жазылады.</p>
+<div class="bat" id="bat"></div>
+<div class="advice" id="advice"><p class="muted" style="margin:0">Бір деңгейді таңдаңыз.</p></div>
+</section>
+
+<section class="sec" id="v-breath">
+<h2>Сабақ арасындағы 3 минут</h2>
+<div class="tabs" role="tablist" id="btabs"></div>
+<div id="bpanel"></div>
+</section>
+
+<section class="sec" id="v-resource">
+<h2>Менің ресурс картам</h2>
+<p class="serif i muted" style="font-size:18px">Қуатыңыз қайдан келіп, қайда кетіп жатқанын жазыңыз.</p>
+<div class="cols">
+<div><p class="lab">+ ҚУАТ БЕРЕДІ</p><div id="plus"></div><form class="add" data-list="plus"><label class="muted" for="in-plus" hidden>Қуат беретін нәрсе</label><input id="in-plus" placeholder="Мысалы: таңғы серуен"><button>Қосу</button></form></div>
+<div><p class="lab">– ҚУАТ АЛАДЫ</p><div id="minus"></div><form class="add" data-list="minus"><label class="muted" for="in-minus" hidden>Қуат алатын нәрсе</label><input id="in-minus" placeholder="Мысалы: кешкі чаттар"><button>Қосу</button></form></div>
+</div>
+<p class="lab"><label for="plan">ОСЫ АПТАДА ЖОСПАРЛАЙТЫН БІР НӘРСЕ</label></p>
+<input id="plan" data-store="plan">
+<div class="band">«Қуат алады» тізімінен бір нәрсені азайтудың өзі – ресурс.</div>
+</section>
+
+<section class="sec" id="v-week">
+<h2>Апталық ресурс күнделігі</h2>
+<p class="muted" id="weeklabel"></p>
+<div class="weekbars" id="bars" aria-label="Апта бойынша батарея"></div>
+<div id="days" style="margin-top:14px"></div>
+<div class="band">Батарея үш күн қатар 25%-да тұрса, психологқа келіңіз. Бұл – әлсіздік емес, қамқорлық.</div>
+</section>
+
+<section class="sec" id="v-notes">
+<h2>Менің түйінім</h2>
+<p class="muted">Әр тараудан кейін өзіңізге бір-екі сөйлем жазыңыз.</p>
+<div id="notes"></div>
+</section>
+
+<section class="sec" id="v-help">
+<h2>Оқушыға көмек керек болғанда</h2>
+<p class="lab">ҚАУІП БЕЛГІЛЕРІ</p>
+<div id="signs"></div>
+<p class="serif" style="font-size:18px;margin-top:16px"><b>Байқасаңыз:</b> баланы жалғыз қалдырмаңыз, сынамаңыз. Сол күні психологқа хабарлаңыз.</p>
+<p class="lab">МЕКТЕП ПСИХОЛОГЫ</p>
+<p class="serif" style="font-size:20px;margin:0"><b>[Аты-жөні] · [Телефон]</b></p>
+<p class="lab">ТЕГІН НӨМІРЛЕР</p>
+<div id="nums"></div>
+</section>
+
+<p class="saved" id="saved">Жазғандарыңыз тек осы құрылғыда, осы браузерде сақталады.</p>
+<footer>М. Құрманғалиева атындағы №32 гимназия · педагог-психолог [Аты-жөні] · 2026</footer>
+</div>
+<script>
+{
+const S = [{"key": "ata", "title": "Ашулы ата-ана келгенде", "one": "Қорғанып, дауыс көтересің. Әңгіме жанжалға айналады.", "two": "Алдымен тыңда. Ашу басылмай, шешім табылмайды.", "phrases": ["Сіздің уайымыңызды түсінемін. Бірге шешейік.", "Отырыңыз, бәрін ретімен айтыңызшы.", "Бұл мәселе бойынша психологпен бірге кездесейік."], "steps": ["Отырғызып, бір деңгейде сөйлес", "Сөзін бөлмей тыңдап, қайтала", "Келісімді жазып ал"], "remember": "Ата-ананың ашуы көбіне баласына деген уайымнан туады."}, {"key": "tartip", "title": "Сабақ бұзылғанда", "one": "Бүкіл сыныптың алдында ұрсасың. Оқушы «сахнаға» шығады.", "two": "Тыныш, қысқа, жеке. Әңгімені сабақтан кейін жалғастыр.", "phrases": ["Қазір тапсырмаға ораламыз.", "Сабақтан кейін екеуміз сөйлесейік.", "Сенің көмегің керек: тақтаны сен басқарасың."], "steps": ["3 секунд үнсіз тұр", "Жақындап, тыныш ескерт", "Сабақтан кейін жеке сөйлес"], "remember": "Тәртіп бұзу – көбіне назар немесе көмек сұрау."}, {"key": "doreki", "title": "Оқушы дөрекі сөйлегенде", "one": "Жеке қабылдап, сол тілмен жауап бересің.", "two": "Мінез-құлыққа жауап бер, адамға емес. Шекараны тыныш айт.", "phrases": ["Маған осылай сөйлеуге болмайды. Басқаша айтып көрші.", "Сен ашулы екенсің. Не болғанын кейін айтасың ба?", "Мен сені тыңдауға дайынмын, бірақ құрметпен."], "steps": ["Жауап бермес бұрын дем ал", "Шекараңды тыныш айт", "Себебін кейін жеке сұра"], "remember": "Дөрекілік көбіне сізге емес, баланың өз ауырлығына қатысты."}, {"key": "bala", "title": "Оқушы жылап, күйзеліп келгенде", "one": "«Жылама, бәрі өтеді» дейсің де, сабақты жалғастырасың.", "two": "Сезімін мойында, қауіпсіз орын бер, психологқа жеткіз.", "phrases": ["Саған қазір қиын екен. Мен қасыңдамын.", "Қаласаң, психологқа бірге барайық.", "Айтқың келмесе де болады, мен күтемін."], "steps": ["Оңаша орынға шақыр", "Аз сұра, көп тыңда", "Психологқа сол күні хабарла"], "remember": "«Өмір сүргім келмейді» деген сөзге ешқашан бейжай қарамаңыз: дереу психологқа хабарлаңыз."}, {"key": "sharshau", "title": "Шаршап, күшім таусылғанда", "one": "Демалысты кейінге қалдырасың. Шаршау ашуға, ауруға айналады.", "two": "Батареяңды күн сайын аздап толтыр. Бұл – кәсіби қажеттілік.", "phrases": ["Мен бәрін бір күнде істеуге міндетті емеспін.", "Бүгін ең маңыздысы – үш нәрсе.", "Көмек сұрауға болады."], "steps": ["Үзілісте 5 минут тек өзіңе", "Бүгінгі 3 маңызды істі таңда", "Сенетін әріптеспен сөйлес"], "remember": "Шаршаған мұғалім – жаман мұғалім емес. Ол – демалуы керек адам."}, {"key": "qagaz", "title": "Тексеру мен қағаз басқанда", "one": "Бәрін бір түнде бітіруге тырысасың, ұйқысыз қаласың.", "two": "Үлкен істі кішкене қадамдарға бөліп, біртіндеп аяқта.", "phrases": ["Бұл істі дүйсенбіге дейін бітіремін, қалғаны – келесі аптада.", "Маған мына бөлігі бойынша көмек керек.", "Мерзімін нақтылап алайын."], "steps": ["Тізім жазып, шұғылын белгіле", "25 минут жұмыс, 5 минут үзіліс", "Біткенін сызып таста"], "remember": "Мінсіз қағаздан гөрі тірі сабақ маңызды."}, {"key": "ariptes", "title": "Әріптеспен жанжал болғанда", "one": "Дәлізде талқылайсың немесе іштей жинап, үндемейсің.", "two": "Мәселе туралы сөйлес, адам туралы емес. Оңаша, сабырлы.", "phrases": ["Сізбен бір мәселе бойынша сөйлессем бола ма?", "Мен мұны былай түсіндім. Сіз қалай ойлайсыз?", "Ортақ шешім табайық."], "steps": ["Ашу басылғанша бір күн күт", "Оңаша, бетпе-бет сөйлес", "Ортақ мақсатты еске ал"], "remember": "Ұжымдағы тыныштық – сабақтағы тыныштықтың негізі."}, {"key": "ozim", "title": "Өзім ашуланып, айқайлағым келгенде", "one": "Дауыс көтересің, кейін өзіңді кінәлайсың.", "two": "Ашуыңды байқа, атын ата, сосын әрекет ет.", "phrases": ["Мен қазір ашуланып тұрмын, бір минут күтейік.", "Біраз үзіліс жасайық.", "Кешіріңдер, мен қатты айтып жібердім."], "steps": ["Үш баяу дем ал", "Су іш немесе терезеге қара", "Дауысыңды төмендет"], "remember": "Ашуын басқарған мұғалім – балаларға ең жақсы сабақ."}, {"key": "uy", "title": "Жұмыс үйге кетіп, демала алмағанда", "one": "Түнде чатқа жауап бересің, ойың тек жұмыста.", "two": "Жұмыс пен үйдің арасына шекара қой.", "phrases": ["Хабарламаларға 8:00–19:00 аралығында жауап беремін.", "Бұл сұраққа ертең сабақтан кейін жауап берейін.", "Кешкі уақыт – отбасыма."], "steps": ["Кешке жұмыс чатын өшір", "Үйге кірерде «жұмыс бітті» де", "Күн сайын өзіңе бір жақсылық"], "remember": "Демалған мұғалім ертең жақсырақ сабақ береді."}];
+const CH = [["Сыныпта", ["tartip", "doreki", "bala"]], ["Ата-ана мен әріптес", ["ata", "ariptes"]], ["Жүктеме", ["qagaz", "uy"]], ["Өзіммен", ["sharshau", "ozim"]]];
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('911_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('911_' + k, JSON.stringify(v)); $('#saved').textContent = 'Сақталды · тек осы құрылғыда'; } catch (e) { $('#saved').textContent = 'Бұл браузерде сақтау мүмкін емес: жазбалар бетті жапқанда өшеді.'; } }
+};
+const views = ['home','sos','sit','battery','breath','resource','week','notes','help'];
+const names = {sos:'Маған қазір қиын', sit:'Жағдай', battery:'Батарея', breath:'3 минут', resource:'Ресурс картасы', week:'Апталық күнделік', notes:'Менің түйінім', help:'Оқушыға көмек'};
+let curSit = null;
+function show(v) {
+  if (!views.includes(v)) v = 'home';
+  if (v === 'sit' && !curSit) v = 'sos';
+  views.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
+  $('#home').hidden = v === 'home';
+  $('#crumb').hidden = v !== 'home';
+  if (v === 'week') renderWeek();
+  window.scrollTo(0, 0);
+}
+function go(v) { if (location.hash === '#' + v) show(v); else location.hash = v; }
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+$('#home').addEventListener('click', () => go('home'));
+
+// SOS
+const byKey = Object.fromEntries(S.map(s => [s.key, s]));
+let n = 0;
+$('#soslist').innerHTML = CH.map(([name, keys]) => '<p class="lab">' + esc(name.toUpperCase()) + '</p>' + keys.map(k => { n++; return '<button class="row" data-sit="' + k + '"><span class="n">' + String(n).padStart(2, '0') + '</span><span style="flex:1">' + esc(byKey[k].title) + '</span><span aria-hidden="true">→</span></button>'; }).join('')).join('');
+$('#soslist').addEventListener('click', e => { const b = e.target.closest('[data-sit]'); if (!b) return; curSit = byKey[b.dataset.sit]; renderSit(); go('sit'); });
+function renderSit() {
+  const s = curSit;
+  $('#sit').innerHTML = '<button class="back" data-go="sos">← Жағдайлар</button><h2 style="margin-top:16px">' + esc(s.title) + '</h2>' +
+    '<div class="cmp"><div><p class="lab" style="margin-top:0">ӘДЕТТЕ</p><s>' + esc(s.one) + '</s></div><div><p class="lab" style="margin-top:0;color:var(--red)">ОНЫҢ ОРНЫНА</p><b>' + esc(s.two) + '</b></div></div>' +
+    '<p class="lab">АЙТУҒА БОЛАТЫН СӨЗДЕР</p>' + s.phrases.map(p => '<p class="q">— ' + esc(p) + '</p>').join('') +
+    '<p class="lab">ҮШ ҚАДАМ</p>' + s.steps.map((t, i) => '<div class="step"><b>' + (i + 1) + '</b><span>' + esc(t) + '</span></div>').join('') +
+    '<div class="band">' + esc(s.remember) + '</div>';
+}
+
+// Battery + week
+const LV = [[25,'Таусылдым','Тоқта. Демал. Психологқа немесе дәрігерге жүгін.'],[50,'Күшім азайды','Жүктемені азайт. Сенетін адаммен сөйлес.'],[75,'Шаршай бастадым','Үзілісте 5 минут тек өзіңе. Су іш, тыныс ал.'],[100,'Күшім бар','Жалғастыр. Бүгін не көмектескенін байқа.']];
+const DN = ['Дс','Сс','Ср','Бс','Жм'];
+function monday(d = new Date()) { const x = new Date(d); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return x.toISOString().slice(0, 10); }
+function todayIdx() { return (new Date().getDay() + 6) % 7; }
+function week() { return store.get('week_' + monday(), {}); }
+function setWeek(w) { store.set('week_' + monday(), w); }
+function renderBat() {
+  const w = week(), t = todayIdx(), cur = t < 5 && w[t] ? w[t].b : null;
+  $('#bat').innerHTML = LV.map(([p]) => '<button aria-pressed="' + (cur === p) + '" data-b="' + p + '"><span class="cell"><i style="height:' + p + '%"></i></span>' + p + '%</button>').join('');
+  const L = LV.find(l => l[0] === cur);
+  $('#advice').innerHTML = L ? '<p class="serif" style="font-size:20px;margin:0"><b>' + L[0] + '% · ' + L[1] + '</b></p><p style="margin:6px 0 0">' + L[2] + '</p>' : '<p class="muted" style="margin:0">Бір деңгейді таңдаңыз.</p>';
+}
+$('#bat').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const w = week(), t = todayIdx(); if (t < 5) { w[t] = Object.assign({}, w[t], {b: +b.dataset.b}); setWeek(w); } else { store.set('weekend', +b.dataset.b); } renderBat(); if (t >= 5) $('#advice').innerHTML = '<p class="serif" style="font-size:20px;margin:0"><b>' + b.dataset.b + '%</b></p><p style="margin:6px 0 0">' + LV.find(l => l[0] == b.dataset.b)[2] + '</p>'; });
+function renderWeek() {
+  const w = week();
+  $('#weeklabel').textContent = 'Осы апта: ' + monday() + ' бастап';
+  $('#bars').innerHTML = DN.map((d, i) => { const b = w[i] && w[i].b; return '<div><span>' + (b ? b + '%' : '–') + '</span><i style="height:' + (b ? b * 0.8 : 0) + 'px"></i><b>' + d + '</b></div>'; }).join('');
+  $('#days').innerHTML = DN.map((d, i) => { const x = w[i] || {}; return '<div class="day"><h3>' + d + '</h3><div class="chips">' + LV.map(([p]) => '<button aria-pressed="' + (x.b === p) + '" data-d="' + i + '" data-b="' + p + '">' + p + '</button>').join('') + '</div><label class="muted" style="font-size:14px" for="h' + i + '">Қиын сәт</label><input id="h' + i + '" data-d="' + i + '" data-f="h"><label class="muted" style="font-size:14px;display:block;margin-top:6px" for="g' + i + '">Не көмектесті</label><input id="g' + i + '" data-d="' + i + '" data-f="g"></div>'; }).join('');
+  DN.forEach((d, i) => { const x = w[i] || {}; $('#h' + i).value = x.h || ''; $('#g' + i).value = x.g || ''; });
+}
+$('#days').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; const w = week(), i = +b.dataset.d; w[i] = Object.assign({}, w[i], {b: +b.dataset.b}); setWeek(w); renderWeek(); renderBat(); });
+$('#days').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; const w = week(), i = +e.target.dataset.d; w[i] = Object.assign({}, w[i], {[f]: e.target.value}); setWeek(w); });
+
+// Breath
+const TECH = [['Шаршы тыныс','Төрт санап дем ал, төрт ұста, төрт шығар, төрт ұста. Төрт рет.'],['Иықты босату','Иығыңды құлағыңа дейін көтеріп, 5 секунд ұста да, түсір. Үш рет.'],['5-4-3-2-1','Айналаңа назар аудар: сезімдер арқылы «осы жерге» орал.']];
+let tab = 0, timer = null;
+const FIVE = ['5 нәрсені көр','4 дыбысты есті','3 нәрсені ұста','2 иісті сез','1 жақсы ойды есіңе ал'];
+function stop() { clearTimeout(timer); timer = null; }
+function renderTabs() {
+  $('#btabs').innerHTML = TECH.map((t, i) => '<button role="tab" aria-selected="' + (i === tab) + '" data-t="' + i + '">' + t[0] + '</button>').join('');
+  const [t, d] = TECH[tab];
+  let body = '';
+  if (tab === 0) body = '<div class="sq"><span class="dot" id="dot"></span><div class="big"><b id="ph">Дайынсыз ба?</b><span id="cnt"></span></div></div><button class="go" id="start">Бастау</button>';
+  if (tab === 1) body = '<div class="sq" style="border-radius:50%"><div class="big"><b id="ph">Дайынсыз ба?</b><span id="cnt"></span></div></div><button class="go" id="start">Бастау</button>';
+  if (tab === 2) body = '<div class="sq"><div class="big"><b id="ph">' + FIVE[0] + '</b><span id="cnt">1/5</span></div></div><button class="go" id="next">Келесі</button>';
+  $('#bpanel').innerHTML = '<p class="serif i" style="font-size:18px;margin:14px 0 0">' + d + '</p>' + body;
+}
+$('#btabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; stop(); tab = +b.dataset.t; renderTabs(); });
+let fi = 0;
+$('#bpanel').addEventListener('click', e => {
+  if (e.target.id === 'next') { fi = (fi + 1) % 6; if (fi === 5) { $('#ph').textContent = 'Жарайсыз. Сіз осы жердесіз.'; $('#cnt').textContent = '✓'; e.target.textContent = 'Қайта бастау'; } else { $('#ph').textContent = FIVE[fi]; $('#cnt').textContent = (fi + 1) + '/5'; e.target.textContent = 'Келесі'; } }
+  if (e.target.id !== 'start') return;
+  stop(); e.target.textContent = 'Қайта бастау';
+  const seq = tab === 0 ? Array.from({length: 4}, () => [['Дем ал',4],['Ұста',4],['Шығар',4],['Ұста',4]]).flat() : Array.from({length: 3}, () => [['Иықты көтер, ұста',5],['Түсір, босаңса',3]]).flat();
+  const pos = [['-14px','-14px'],['-14px','calc(100% - 12px)'],['calc(100% - 12px)','calc(100% - 12px)'],['calc(100% - 12px)','-14px']];
+  let i = 0;
+  const run = () => {
+    if (i >= seq.length) { $('#ph').textContent = 'Жарайсыз!'; $('#cnt').textContent = '✓'; return; }
+    const [p, s] = seq[i]; let left = s;
+    $('#ph').textContent = p;
+    const dot = $('#dot'); if (dot) { const [top, l] = pos[i % 4]; dot.style.top = top; dot.style.left = l; }
+    const tick = () => { $('#cnt').textContent = left; if (left-- > 0) timer = setTimeout(tick, 1000); else { i++; run(); } };
+    tick();
+  };
+  run();
+});
+// Resource
+function renderList(k) {
+  const items = store.get(k, []);
+  $('#' + k).innerHTML = items.length ? items.map((t, i) => '<div class="li"><span>' + esc(t) + '</span><button data-del="' + k + ':' + i + '" aria-label="Өшіру">✕</button></div>').join('') : '<p class="muted" style="font-size:15px;margin:6px 0">Әзірге бос.</p>';
+}
+document.querySelectorAll('form.add').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const k = f.dataset.list, inp = f.querySelector('input'); const v = inp.value.trim(); if (!v) return; const a = store.get(k, []); a.push(v); store.set(k, a); inp.value = ''; renderList(k); }));
+document.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; const [k, i] = b.dataset.del.split(':'); const a = store.get(k, []); a.splice(+i, 1); store.set(k, a); renderList(k); });
+$('#plan').value = store.get('plan', ''); $('#plan').addEventListener('input', e => store.set('plan', e.target.value));
+
+// Notes
+const NC = ['1. Сыныпта','2. Ата-ана мен әріптес','3. Жүктеме','4. Өзіммен','5. Менің ресурсым','6. Оқушыға көмек керек болғанда'];
+$('#notes').innerHTML = NC.map((c, i) => '<p class="lab"><label for="n' + i + '">' + c + '</label></p><textarea id="n' + i + '" data-n="' + i + '"></textarea>').join('');
+NC.forEach((c, i) => { $('#n' + i).value = store.get('note' + i, ''); });
+$('#notes').addEventListener('input', e => { if (e.target.dataset.n) store.set('note' + e.target.dataset.n, e.target.value); });
+
+// Help
+const SIGNS = ['«Өмір сүргім келмейді», «Мен жоқ болсам жақсы» деген сөздер','Кенет тұйықталу, достарынан алшақтау','Бағасының күрт төмендеуі, жиі сабақ жіберу','Денедегі түсініксіз жарақат іздері','Өз заттарын басқаларға тарату'];
+$('#signs').innerHTML = SIGNS.map(s => '<div class="step"><b>!</b><span>' + esc(s) + '</span></div>').join('');
+const NUMS = [['111','Отбасы, әйелдер мен балалар құқығы · тәулік бойы, құпия'],['150','Балалар мен жастарға арналған сенім телефоны'],['112','Бірыңғай құтқару қызметі'],['103','Жедел медициналық көмек']];
+$('#nums').innerHTML = NUMS.map(([a, b]) => '<div class="num"><b>' + a + '</b><span>' + b + '</span></div>').join('');
+
+renderBat(); renderTabs(); renderList('plus'); renderList('minus');
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
