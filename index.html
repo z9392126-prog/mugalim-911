@@ -132,6 +132,7 @@ footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 <div class="prog"><i id="mprog"></i></div>
 <p class="muted" id="mleft" style="text-align:center;font-size:15px;margin:8px 0"></p>
 <label class="muted" style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px"><input type="checkbox" id="mmus" checked style="width:auto"> Тыныш әуенмен</label>
+<p class="muted" id="mvoice" style="text-align:center;font-size:14px;margin:4px 0 0"></p>
 <button class="go" id="mgo">Бастау</button>
 </section>
 
@@ -358,13 +359,13 @@ function chime() {
   const t = AC.currentTime;
   [523.25, 783.99].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), s = t + i * 0.3; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.15, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, s + 2.5); o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + 2.6); });
 }
-function medStop(msg) { clearInterval(mT); mT = null; $('#orb').classList.remove('run'); $('#mgo').textContent = 'Бастау'; if (msg) $('#mtxt').textContent = msg; }
+function medStop(msg) { try { speechSynthesis.cancel(); } catch (e) {} clearInterval(mT); mT = null; $('#orb').classList.remove('run'); $('#mgo').textContent = 'Бастау'; if (msg) $('#mtxt').textContent = msg; }
 function medTick() {
   const el = (Date.now() - mStart) / 1000, tot = medTotal();
   if (el >= tot) { $('#mprog').style.width = '100%'; $('#mleft').textContent = ''; chime(); medStop('Жарайсыз. Осы тыныштықты бүгінгі күнге ала кетіңіз.'); return; }
   let acc = 0, txt = '';
   for (const [t, d] of MED[mi][1]) { if (el < acc + d) { txt = t; break; } acc += d; }
-  if ($('#mtxt').textContent !== txt) $('#mtxt').textContent = txt;
+  if ($('#mtxt').textContent !== txt) { $('#mtxt').textContent = txt; announce(txt); }
   $('#mprog').style.width = (el / tot * 100) + '%';
   $('#mleft').textContent = 'Қалды: ' + mfmt(tot - el);
 }
@@ -376,6 +377,24 @@ $('#mgo').addEventListener('click', () => {
   mStart = Date.now(); $('#orb').classList.add('run'); $('#mgo').textContent = 'Тоқтату'; $('#mprog').style.width = '0';
   medTick(); mT = setInterval(medTick, 1000);
 });
+let kkVoice = null;
+function pickVoice() {
+  try { const vs = speechSynthesis.getVoices(); kkVoice = vs.find(v => /^kk/i.test(v.lang)) || null; } catch (e) { kkVoice = null; }
+  $('#mvoice').textContent = kkVoice ? '🔊 Нұсқауларды дауыс оқиды' : 'Бұл құрылғыда қазақша дауыс жоқ: әр жаңа нұсқауда қоңырау естіледі.';
+}
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { pickVoice(); }
+function ding() { if (!AC) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = 659.25; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, t + 1.8); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 1.9); }
+function announce(txt) {
+  ding();
+  if (!kkVoice) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt); u.voice = kkVoice; u.lang = kkVoice.lang; u.rate = 0.85;
+    u.onstart = () => { if (playing && AC) master.gain.setTargetAtTime(vol() * 0.35, AC.currentTime, 0.3); };
+    u.onend = () => { if (playing && AC) master.gain.setTargetAtTime(vol(), AC.currentTime, 0.8); };
+    setTimeout(() => speechSynthesis.speak(u), 700);
+  } catch (e) {}
+}
 renderMedTabs();
 
 renderBat(); renderTabs(); renderList('plus'); renderList('minus');
