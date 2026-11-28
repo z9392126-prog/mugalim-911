@@ -74,7 +74,13 @@ footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 .mpanel button{border:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:14px;min-height:36px}
 .mpanel button[aria-pressed=true],#mus[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#FFF8EE}
 .mpanel input[type=range]{width:120px;padding:0;border:0;background:none;accent-color:var(--red)}
-@media (prefers-reduced-motion:reduce){.dot{transition:none}}
+.medc{display:grid;place-items:center;margin:22px 0 8px;min-height:280px;position:relative}
+.orb{position:absolute;width:min(240px,64vw);aspect-ratio:1;border-radius:50%;background:var(--pale);border:2px solid var(--red)}
+.orb.run{animation:orb 10s ease-in-out infinite}
+@keyframes orb{0%,100%{transform:scale(.82)}50%{transform:scale(1)}}
+.medtxt{position:relative;max-width:220px;text-align:center;font-size:20px;line-height:1.35;margin:0}
+.prog{height:6px;background:var(--pale);margin-top:8px}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}.orb.run{animation:none}}
 @media(max-width:420px){.cols{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.cmp>div+div{border-left:0;border-top:1px solid var(--ink);padding-left:0}}
 </style>
 </head>
@@ -93,6 +99,7 @@ footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 <button class="tile red" data-go="sos"><strong>Маған қазір қиын</strong><small>9 жағдай: дайын сөздер мен үш қадам</small></button>
 <button class="tile" data-go="battery"><strong>Батареям қанша?</strong><small>Бір минуттық өзін-өзі тексеру</small></button>
 <button class="tile" data-go="breath"><strong>3 минут</strong><small>Тыныс алу, иықты босату, 5-4-3-2-1</small></button>
+<button class="tile" data-go="med"><strong>Медитация</strong><small>3–5 минуттық тыныштық</small></button>
 <button class="tile" data-go="resource"><strong>Ресурс картам</strong><small>Не қуат береді, не қуат алады</small></button>
 <button class="tile" data-go="week"><strong>Апталық күнделік</strong><small>Күн соңында бір минут</small></button>
 <button class="tile" data-go="notes"><strong>Менің түйінім</strong><small>Әр тараудан өз ойым</small></button>
@@ -115,6 +122,17 @@ footer{margin-top:36px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 <p class="muted" style="font-size:15px;margin:8px 0 0">♪ Жоғарыдағы «Әуен» батырмасын басып, тыныш дыбыс қосуға болады.</p>
 <div class="tabs" role="tablist" id="btabs"></div>
 <div id="bpanel"></div>
+</section>
+
+<section class="sec" id="v-med">
+<h2>Медитация</h2>
+<p class="serif i muted" style="font-size:18px">Ыңғайлы отырыңыз. Экрандағы нұсқауларға еріп, асықпай тыныс алыңыз.</p>
+<div class="tabs" role="tablist" id="mtabs"></div>
+<div class="medc"><div class="orb" id="orb"></div><p class="medtxt serif" id="mtxt">Дайын болсаңыз, «Бастау» батырмасын басыңыз.</p></div>
+<div class="prog"><i id="mprog"></i></div>
+<p class="muted" id="mleft" style="text-align:center;font-size:15px;margin:8px 0"></p>
+<label class="muted" style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px"><input type="checkbox" id="mmus" checked style="width:auto"> Тыныш әуенмен</label>
+<button class="go" id="mgo">Бастау</button>
 </section>
 
 <section class="sec" id="v-resource">
@@ -167,7 +185,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('911_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('911_' + k, JSON.stringify(v)); $('#saved').textContent = 'Сақталды · тек осы құрылғыда'; } catch (e) { $('#saved').textContent = 'Бұл браузерде сақтау мүмкін емес: жазбалар бетті жапқанда өшеді.'; } }
 };
-const views = ['home','sos','sit','battery','breath','resource','week','notes','help'];
+const views = ['home','sos','sit','battery','breath','med','resource','week','notes','help'];
 const names = {sos:'Маған қазір қиын', sit:'Жағдай', battery:'Батарея', breath:'3 минут', resource:'Ресурс картасы', week:'Апталық күнделік', notes:'Менің түйінім', help:'Оқушыға көмек'};
 let curSit = null;
 function show(v) {
@@ -321,6 +339,44 @@ function setMusic(on) {
 $('#mus').addEventListener('click', () => setMusic(!playing));
 $('#mpanel').addEventListener('click', e => { const b = e.target.closest('[data-snd]'); if (!b) return; snd = b.dataset.snd; document.querySelectorAll('[data-snd]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (playing) build(snd); });
 $('#vol').addEventListener('input', () => { if (AC && playing) master.gain.setTargetAtTime(vol(), AC.currentTime, 0.1); });
+
+// Meditation
+const MED = [
+  ['Тыныштық · 3 мин', [['Ыңғайлы отырыңыз. Аяғыңызды еденге қойыңыз.', 15], ['Көзіңізді жұмыңыз немесе бір нүктеге қараңыз.', 15], ['Тынысыңызды байқаңыз. Өзгертпеңіз, тек бақылаңыз.', 25], ['Дем алғанда: «Мен осындамын» деп ойлаңыз.', 25], ['Дем шығарғанда: «Мен тынышпын» деп ойлаңыз.', 25], ['Ой келсе, оны бұлт сияқты өткізіп жіберіп, тынысқа оралыңыз.', 30], ['Иығыңыз бен жағыңызды босатыңыз.', 20], ['Баяу көзіңізді ашыңыз. Сіз дайынсыз.', 25]]],
+  ['Денені сезіну · 5 мин', [['Ыңғайлы отырып, көзіңізді жұмыңыз.', 20], ['Үш рет баяу, терең дем алыңыз.', 30], ['Назарыңызды аяқ табаныңызға аударыңыз. Еденді сезініңіз.', 35], ['Енді тізеңіз бен аяғыңызды сезініп, босатыңыз.', 35], ['Ішіңіз бен арқаңыз: дем алғанда кеңейіп, шығарғанда босайды.', 40], ['Иығыңызды төмен түсіріп, қолыңызды босатыңыз.', 35], ['Мойныңыз, жағыңыз, маңдайыңыз жұмсарады.', 35], ['Бүкіл денеңізді бір тұтас сезініңіз.', 35], ['Саусақтарыңызды қимылдатып, баяу көзіңізді ашыңыз.', 35]]],
+  ['Алғыс · 3 мин', [['Ыңғайлы отырып, бірнеше рет баяу дем алыңыз.', 20], ['Бүгін болған бір жақсы сәтті есіңізге түсіріңіз.', 30], ['Сізге күлімсіреген бір оқушыны елестетіңіз.', 30], ['Сізге қолдау көрсеткен бір адамға іштей рақмет айтыңыз.', 30], ['Өзіңізге де алғыс айтыңыз: «Мен бүгін қолымнан келгенін жасадым».', 35], ['Осы жылы сезімді бойыңызда сақтап, көзіңізді ашыңыз.', 35]]]
+];
+let mi = 0, mT = null, mStart = 0;
+const mfmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const medTotal = () => MED[mi][1].reduce((a, x) => a + x[1], 0);
+function renderMedTabs() {
+  $('#mtabs').innerHTML = MED.map((m, i) => '<button role="tab" aria-selected="' + (i === mi) + '" data-m="' + i + '">' + m[0] + '</button>').join('');
+  $('#mleft').textContent = 'Ұзақтығы: ' + mfmt(medTotal());
+}
+function chime() {
+  if (!AC) return;
+  const t = AC.currentTime;
+  [523.25, 783.99].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), s = t + i * 0.3; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.15, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0005, s + 2.5); o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + 2.6); });
+}
+function medStop(msg) { clearInterval(mT); mT = null; $('#orb').classList.remove('run'); $('#mgo').textContent = 'Бастау'; if (msg) $('#mtxt').textContent = msg; }
+function medTick() {
+  const el = (Date.now() - mStart) / 1000, tot = medTotal();
+  if (el >= tot) { $('#mprog').style.width = '100%'; $('#mleft').textContent = ''; chime(); medStop('Жарайсыз. Осы тыныштықты бүгінгі күнге ала кетіңіз.'); return; }
+  let acc = 0, txt = '';
+  for (const [t, d] of MED[mi][1]) { if (el < acc + d) { txt = t; break; } acc += d; }
+  if ($('#mtxt').textContent !== txt) $('#mtxt').textContent = txt;
+  $('#mprog').style.width = (el / tot * 100) + '%';
+  $('#mleft').textContent = 'Қалды: ' + mfmt(tot - el);
+}
+$('#mtabs').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; medStop(); mi = +b.dataset.m; renderMedTabs(); $('#mtxt').textContent = 'Дайын болсаңыз, «Бастау» батырмасын басыңыз.'; $('#mprog').style.width = '0'; });
+$('#mgo').addEventListener('click', () => {
+  if (mT) { medStop('Тоқтатылды. Қалаған уақытта қайта бастаңыз.'); return; }
+  try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); } AC.resume(); } catch (e) {}
+  if ($('#mmus').checked && !playing) setMusic(true);
+  mStart = Date.now(); $('#orb').classList.add('run'); $('#mgo').textContent = 'Тоқтату'; $('#mprog').style.width = '0';
+  medTick(); mT = setInterval(medTick, 1000);
+});
+renderMedTabs();
 
 renderBat(); renderTabs(); renderList('plus'); renderList('minus');
 show(location.hash.slice(1));
